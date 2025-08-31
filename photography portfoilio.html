@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography</title>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+body { background:#121212; color:#fff; overflow-x:hidden; line-height: 1.6; }
+
+/* Header */
+header {
+  text-align:center; padding:40px 20px;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" stroke="white" stroke-width="2" fill="none" /></svg>');
+  opacity: 0.1;
+}
+header h1 { 
+  font-size:3.5rem; 
+  animation: glow 2s infinite alternate; 
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+header p { 
+  font-size:1.4rem; 
+  margin-top:10px; 
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Navigation */
+nav {
+  display:flex; 
+  justify-content:center; 
+  gap:25px; 
+  margin: 30px 0;
+  padding: 0 20px;
+  flex-wrap: wrap;
+}
+nav a {
+  padding:14px 32px; 
+  color:#fff; 
+  font-weight:bold;
+  text-transform:uppercase; 
+  border-radius:50px;
+  transition:0.3s; 
+  background:linear-gradient(90deg,#ff6a00,#ee0979);
+  box-shadow:0 4px 15px rgba(0,0,0,0.2); 
+  text-decoration:none;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+}
+nav a:hover { 
+  transform:translateY(-5px); 
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  background:linear-gradient(90deg,#ee0979,#ff6a00);
+}
+
+/* About Section */
+.about { 
+  display:flex; 
+  flex-wrap:wrap; 
+  align-items:center; 
+  justify-content:center; 
+  max-width:1200px; 
+  margin: 70px auto;
+  padding:0 30px; 
+  gap:50px; 
+}
+.about img { 
+  width:280px; 
+  height:280px; 
+  border-radius:50%; 
+  object-fit:cover; 
+  border:5px solid #ff6a00; 
+  transition:0.5s; 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.about img:hover { 
+  transform:scale(1.08) rotate(2deg); 
+  box-shadow:0 20px 40px rgba(255,106,0,0.4);
+}
+.about-text { 
+  flex:1; 
+  min-width:300px; 
+  text-align:left; 
+}
+.about-text h2 { 
+  font-size:2.8rem; 
+  margin-bottom:25px; 
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+.about-text p { 
+  font-size:1.2rem; 
+  line-height:1.8; 
+  color: #e0e0e0;
+}
+
+/* Gallery Section */
+.gallery-container {
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.gallery-title {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scroll-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 25px;
+  padding: 30px 20px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-gallery::-webkit-scrollbar { 
+  height:12px; 
+}
+.scroll-gallery::-webkit-scrollbar-thumb { 
+  background: linear-gradient(90deg,#ff6a00,#ee0979); 
+  border-radius:10px; 
+}
+.scroll-gallery::-webkit-scrollbar-track { 
+  background: rgba(255,255,255,0.1); 
+  border-radius:10px; 
+}
+.scroll-gallery img {
+  flex: 0 0 auto;
+  height: 380px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+.scroll-gallery img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  filter: brightness(1.1);
+}
+
+/* Footer */
+footer { 
+  text-align:center; 
+  padding:40px 20px; 
+  background:#1a1a1a; 
+  margin-top:70px; 
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" stroke="white" stroke-width="2" fill="none" /></svg>');
+  opacity: 0.1;
+}
+footer p { 
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+footer a {
+  color: #ff6a00;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 600;
+}
+footer a:hover {
+  color: #ee0979;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  header h1 { font-size: 3rem; }
+  .about { gap: 40px; }
+  .about img { width: 240px; height: 240px; }
+  .about-text h2 { font-size: 2.4rem; }
+  .scroll-gallery img { height: 320px; }
+}
+
+@media (max-width: 768px) {
+  header h1 { font-size: 2.5rem; }
+  header p { font-size: 1.2rem; }
+  nav a { padding: 12px 25px; font-size: 1rem; }
+  .about { flex-direction: column; text-align: center; margin: 50px auto; }
+  .about-text { text-align: center; }
+  .about-text h2 { font-size: 2.2rem; }
+  .about-text p { font-size: 1.1rem; }
+  .gallery-title { font-size: 2.2rem; }
+  .scroll-gallery img { height: 280px; }
+}
+
+@media (max-width: 576px) {
+  header { padding: 30px 15px; }
+  header h1 { font-size: 2rem; }
+  header p { font-size: 1.1rem; }
+  nav { gap: 15px; }
+  nav a { padding: 10px 20px; font-size: 0.9rem; }
+  .about { padding: 0 20px; margin: 40px auto; gap: 30px; }
+  .about img { width: 200px; height: 200px; }
+  .about-text h2 { font-size: 1.9rem; margin-bottom: 15px; }
+  .gallery-title { font-size: 1.9rem; margin-bottom: 30px; }
+  .scroll-gallery { gap: 20px; padding: 20px 15px; }
+  .scroll-gallery img { height: 220px; }
+  footer { padding: 30px 15px; }
+  footer p { font-size: 1rem; }
+}
+
+/* Animations */
+@keyframes glow { 
+  0% { text-shadow: 0 0 10px rgba(255, 106, 0, 0.7); } 
+  100% { text-shadow: 0 0 25px rgba(255, 106, 0, 0.9), 0 0 35px rgba(238, 9, 121, 0.6); } 
+}
+
+/* Loading animation for images */
+.img-loading {
+  animation: pulse 1.5s infinite;
+  background: #2a2a2a;
+  border-radius: 15px;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.6; }
+}
+
+/* Fallback for missing images */
+img[src=""], img:not([src]) {
+  background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px;
+}
+
+img[src=""]:after, img:not([src]):after {
+  content: "Image not available";
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header data-aos="fade-down" data-aos-duration="1200">
+  <h1>Photography</h1>
+  <p data-aos="fade-up" data-aos-duration="1500">Capturing Moments, One Click at a Time</p>
+</header>
+
+<!-- Navigation -->
+<nav data-aos="fade-up" data-aos-duration="1000">
+  <a href="#about">About Me</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- About Section -->
+<section id="about" class="about" data-aos="fade-right" data-aos-duration="1200">
+  <div>
+    <img src="ritik.jpg" alt="Ritik Karn" data-aos="zoom-in" data-aos-duration="1200">
+  </div>
+  <div class="about-text" data-aos="fade-left" data-aos-duration="1200">
+    <h2>About Me</h2>
+    <p>Hi, I'm Ritik Karn, a dedicated photographer with a deep passion for capturing the beauty of the world through my lens. From breathtaking landscapes to the vibrant energy of city life, I strive to transform fleeting moments into timeless stories.</p>
+    <p>Photography is more than just a hobby for me — it's a way of seeing the world differently. Every shot I take is an opportunity to preserve emotions, highlight beauty, and create memories that last forever.</p>
+    <p>This is one of my greatest passions, and I'm excited to share a glimpse of that journey with you.</p>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="gallery-container">
+  <h2 class="gallery-title" data-aos="fade-up">My Captured Moments</h2>
+  <div class="scroll-gallery" data-aos="fade-up" data-aos-duration="1200">
+    <img src="photo1.jpg" alt="Gallery Image 1">
+    <img src="photo2.jpg" alt="Gallery Image 2">
+    <img src="photo3.jpg" alt="Gallery Image 3">
+    <img src="photo4.jpg" alt="Gallery Image 4">
+    <img src="photo5.jpg" alt="Gallery Image 5">
+    <img src="photo6.jpg" alt="Gallery Image 6">
+    <img src="photo7.jpg" alt="Gallery Image 7">
+    <img src="photo8.jpg" alt="Gallery Image 8">
+    <img src="photo9.jpg" alt="Gallery Image 9">
+    <img src="photo10.png" alt="Gallery Image 10">
+    <img src="photo11.jpg" alt="Gallery Image 11">
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" data-aos="fade-up" data-aos-duration="1200">
+  <p>Contact: <a href="mailto:ritikkarn645@gmail.com">ritikkarn645@gmail.com</a></p>
+  <p>© 2025 Ritik Karn Photography | All Rights Reserved</p>
+  <p>Facebook: <a href="https://www.facebook.com/share/1BQaMkzcG3/">Hritik Karn</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+// Initialize animations
+AOS.init({ 
+  once: true, 
+  easing: 'ease-in-out', 
+  duration: 1000,
+  offset: 120 
+});
+
+// Fallback for images
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('img');
+  
+  images.forEach(img => {
+    // Check if image fails to load
+    img.onerror = function() {
+      this.style.display = 'none';
+      this.classList.add('img-failed');
+    };
+    
+    // Add loading animation while image loads
+    if (!img.complete) {
+      img.classList.add('img-loading');
+    }
+    
+    img.onload = function() {
+      this.classList.remove('img-loading');
+    };
+  });
+  
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      
+      window.scrollTo({
+        top: targetElement.offsetTop - 20,
+        behavior: 'smooth'
+      });
+    });
+  });
+});
+</script>
+
+</body>
+</html>
